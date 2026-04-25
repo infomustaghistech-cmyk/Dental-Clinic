@@ -133,38 +133,92 @@ export default function App() {
 
         {/* 5. Bottom Consultation Bar */}
         <motion.div 
-          initial={{ opacity: 0, y: 100 }}
+          initial={{ opacity: 0, y: "100%" }}
           whileInView={{ opacity: 1, y: "50%" }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="absolute bottom-0 left-0 right-0 z-20 translate-y-1/2 hidden md:block"
+          className="absolute bottom-0 left-0 right-0 z-20 hidden md:block"
         >
-          <div className="container mx-auto max-w-5xl">
-            <motion.div 
-              whileHover={{ scale: 1.01 }}
-              className="bg-[#00558d] text-white flex items-stretch shadow-2xl overflow-hidden rounded-sm cursor-pointer transition-shadow hover:shadow-blue-900/20"
-            >
-              <div className="flex-[2] py-8 px-12 flex items-center gap-6">
-                <motion.div 
-                  animate={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  className="bg-white/10 p-3 rounded-full"
-                >
-                  <PhoneCall size={32} />
-                </motion.div>
-                <h3 className="text-2xl md:text-3xl font-bold">Call Our Dentist For A Consultation</h3>
+          <div className="container mx-auto px-4 max-w-6xl">
+            <div className="bg-[#00558d] shadow-2xl rounded-sm flex items-center justify-between p-4 min-h-[140px] relative">
+              {/* Left Side: Call Info */}
+              <div className="flex items-center gap-6 pl-10">
+                <div className="text-[#8ec641]">
+                  <PhoneCall size={38} />
+                </div>
+                <h3 className="text-white text-3xl font-extrabold tracking-tight">
+                  Call Our Dentist For A Consultation
+                </h3>
               </div>
-              <div className="bg-white text-slate-800 py-8 px-12 flex flex-col justify-center min-w-[320px] border-l-4 border-[#8ec641]">
-                <span className="text-[#8ec641] font-extrabold block text-sm uppercase tracking-widest mb-2 font-sans">WORKING HOURS</span>
-                <span className="font-bold text-slate-700 text-lg">Mon - Sat: 11:30 AM - 11:30 PM</span>
+
+              {/* Right Side: Working Hours Box */}
+              <div className="bg-white p-6 rounded-sm shadow-xl min-w-[340px] flex flex-col items-center justify-center mr-6 border-b-4 border-[#8ec641]">
+                <span className="text-[#8ec641] font-bold block text-[15px] uppercase tracking-[0.15em] mb-3 leading-none">WORKING HOURS</span>
+                <div className="text-center space-y-1">
+                  <p className="font-bold text-[#00558d] text-[17px]">Mon - Sat: 11:30 AM - 11:30 PM</p>
+                  <p className="font-bold text-[#00558d] text-[17px]">Sunday: 02:00 PM - 11:30 PM</p>
+                </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </motion.div>
       </section>
 
       {/* Spacing for the overlap bar on mobile/desktop */}
-      <div className="h-32 md:h-48 bg-white"></div>
+      <div className="h-28 md:h-36 bg-white"></div>
+
+      {/* 6. Welcome Section */}
+      <section className="py-20 bg-white overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row items-center gap-16">
+            {/* Text Content */}
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="lg:w-1/2"
+            >
+              <h2 className="text-4xl md:text-[50px] font-bold text-[#00558d] mb-8 leading-[1.1]">
+                Welcome to Oradent Dental Clinic – Your Family Dentist in Islamabad
+              </h2>
+              <div className="space-y-6 text-slate-600 leading-relaxed text-[17px]">
+                <p>
+                  <span className="text-[#00558d] font-semibold">Oradent Dental Clinic</span> is a trusted destination for modern and patient-focused dental care in Islamabad. Since 2018, our experienced dentists have helped families maintain healthy teeth and confident smiles through safe and gentle treatments.
+                </p>
+                <p>
+                  We serve patients from two convenient locations: F-8 Markaz Islamabad and I-8 Markaz Islamabad, making professional dental care easy to access no matter where you are.
+                </p>
+                <p>
+                  From routine checkups and teeth cleaning to advanced procedures like dental implants and root canal therapy, our team provides personalized care using modern dental technology. At Oradent Dental Clinic, you're not just a patient—you're part of our dental family, and every visit is designed to be comfortable and stress-free.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Image Content */}
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="lg:w-1/2 relative"
+            >
+              <div className="relative p-2 border-2 border-[#8ec641] rounded-[2rem]">
+                <div className="overflow-hidden rounded-[1.8rem] shadow-2xl">
+                  <img 
+                    src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=2070" 
+                    alt="Oradent Clinic"
+                    className="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-700"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              </div>
+              {/* Decorative background element */}
+              <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-blue-50 opacity-30 blur-3xl rounded-full"></div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
       {/* Floating Action Buttons */}
       <div className="fixed bottom-8 left-8 z-50">
