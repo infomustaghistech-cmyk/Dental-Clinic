@@ -84,10 +84,20 @@ export default function App() {
         </div>
       </header>
 
-      {/* 3. Schedule Bar (Green) */}
-      <div className="bg-[#8ec641] text-white py-2 text-center text-[13px] font-medium hidden md:block">
-        <div className="container mx-auto">
-          Mon - Fri (11:30am - 11:30pm) — Saturday (11:30am - 11:30pm) — Sunday (02:00pm - 11:30pm)
+      {/* 3. Schedule Bar (Green) with Marquee Effect */}
+      <div className="bg-[#8ec641] text-white py-2 overflow-hidden hidden md:block">
+        <div className="container mx-auto relative h-5">
+          <motion.div 
+            animate={{ x: ["100%", "-100%"] }}
+            transition={{ 
+              duration: 20, 
+              repeat: Infinity, 
+              ease: "linear" 
+            }}
+            className="absolute whitespace-nowrap text-[13px] font-medium"
+          >
+            Mon - Fri (11:30am - 11:30pm) — Saturday (11:30am - 11:30pm) — Sunday (02:00pm - 11:30pm) — Specialized in Modern Dental Care & Family Dentistry — Visit Oradent Clinic Islamabad F-8
+          </motion.div>
         </div>
       </div>
 
